@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unemployment Analysis Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Unemployment Analysis Dashboard</h1>
+            <p>Insights into Unemployment Trends and Covid-19 Impact in India</p>
+        </header>
+
+        <section class="analysis-section">
+            <h2>Overview</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>Unemployment Distribution</h3>
+                    <img src="{{ url_for('static', filename='images/unemployment_dist.png') }}" alt="Unemployment Distribution">
+                </div>
+                <div class="card">
+                    <h3>State-wise Average</h3>
+                    <img src="{{ url_for('static', filename='images/state_avg_unemployment.png') }}" alt="State-wise Average">
+                </div>
+            </div>
+        </section>
+
+        <section class="analysis-section">
+            <h2>Covid-19 Impact</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>Pre-Covid vs Covid</h3>
+                    <img src="{{ url_for('static', filename='images/covid_comparison.png') }}" alt="Covid Comparison">
+                </div>
+                <div class="card">
+                    <h3>Timeline Analysis</h3>
+                    <img src="{{ url_for('static', filename='images/unemployment_covid_timeline.png') }}" alt="Timeline">
+                </div>
+            </div>
+        </section>
+
+        <section class="analysis-section">
+            <h2>Interactive Data</h2>
+            <div class="card">
+                <canvas id="unemploymentChart"></canvas>
+            </div>
+        </section>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
